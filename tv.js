@@ -76,8 +76,10 @@
     $('entra').hidden = !l; $('menu').hidden = E.et === 'jogo'; $('canto').hidden = l; $('info').hidden = E.et !== 'jogo' || F.f === 'funcoes'; $('turma').hidden = !l;
     if (P) $('info').innerHTML = '<b>Noite ' + Math.max(1, P.noite) + '</b>' + N.vivos(P).length + ' a bordo';
     if (l) { $('txt').textContent = !n ? 'Aponte a câmera do celular para o código.' : n < N.MIN ? (N.MIN - n === 1 ? 'Falta 1 pessoa para decolar.' : 'Faltam ' + (N.MIN - n) + ' pessoas para decolar.') : a.nm + ' comanda a nave e começa pelo celular.'; $('turma').innerHTML = E.js.filter(function (j) { return !subindo[j.u]; }).map(function (j) { return '<div>' + rosto(j.b) + '<span>' + esc(j.nm) + '</span></div>'; }).join(''); }
-    $('liga').hidden = !SOM.mudo();
+    aviso();
   }
+  // o aviso recebe o foco, para o OK do controle ligar o som e não sair do jogo
+  function aviso() { var m = SOM.mudo(), l = $('liga'); if (l.hidden !== m) return; l.hidden = !m; if (m) l.focus(); else if (!$('menu').hidden) $('menu').focus(); }
   function painel(h) { $('painel').innerHTML = h; }
   function legenda(t) { $('legenda').textContent = t || ''; }
   function fig(u, h, cls, mais) { return '<div class="fig ' + (cls || '') + '">' + corpo(bon(u), h) + (mais || '') + '<b>' + esc(nome(u)) + '</b></div>'; }
@@ -158,13 +160,13 @@
   }
 
   // ---------- início
-  setInterval(function () { $('liga').hidden = !SOM.mudo(); if (E.et === 'sala' && !disseBordo && ativos().length >= N.MIN && Date.now() - ultEntrou > 12000 && !SOM.mudo()) { disseBordo = true; SOM.fala('bordo'); } }, 1000);
+  setInterval(function () { aviso(); if (E.et === 'sala' && !disseBordo && ativos().length >= N.MIN && Date.now() - ultEntrou > 12000 && !SOM.mudo()) { disseBordo = true; SOM.fala('bordo'); } }, 1000);
   T = Rede.TV({ msg: msg, presenca: presenca, sala: function (c) {
     var v = null, s = Sessao.curto(c), u = new URL('celular.html?sala=' + c, location.href).href, q = qrcode(0, 'M'); q.addData(u); q.make(); $('qr').innerHTML = $('qr2').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); $('cod').textContent = $('cod2').textContent = s;
     try { v = JSON.parse(sessionStorage.getItem('nd_tv')); } catch (e) { } window.__joinURL = u;
     if (v && v.cod === c && Date.now() - v.em < 3600e3) { E = v; foto = v.P; if (E.P) E.P = JSON.parse(JSON.stringify(E.P)); E.js.forEach(function (j) { presenca(j.u, false); }); if (E.et !== 'sala' && E.P) { var de = E.ck; if (de === 'fim') E.et = 'fim'; desenha(); return toca(de); } E.et = 'sala'; }
     else setTimeout(function () { if (E.et === 'sala') SOM.fala('boas'); }, 900); desenha();
   } });
-  window.__nd = { E: function () { return E; }, F: function () { return F; }, T: T }; $('menu').onclick = menu; $('menu').focus(); desenha();
+  window.__nd = { E: function () { return E; }, F: function () { return F; }, T: T }; $('menu').onclick = menu; $('liga').onclick = function () { setTimeout(aviso, 300); }; $('menu').focus(); desenha();
   T.abre().catch(function (e) { $('txt').textContent = 'Não consegui abrir a sala. Confira a internet e recarregue a página.'; console.warn(e); });
 })();
