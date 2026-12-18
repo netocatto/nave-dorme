@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nave Dorme</title>
+<link rel="stylesheet" href="tv.css?v=1">
+</head>
+<body>
+<main id="tela">
+  <div id="estrelas"><i></i><i></i></div>
+  <svg id="chao" viewBox="0 0 1000 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90 60 40H150L178 92 250 96 300 60H420L450 98 620 92 660 30H800L834 90 1000 78V220H0Z" fill="#6b3558"/><path d="M0 104Q220 78 480 102T1000 92V220H0Z" fill="#a85a4c"/><path d="M0 140Q300 112 620 138T1000 128V220H0Z" fill="#c9774f"/><g fill="none" stroke="#2f6b4f" stroke-width="13" stroke-linecap="round"><path d="M64 132V76M64 112H46V94M64 104H82V84"/><path d="M930 126V66M930 104H911V82M930 96H949V78"/></g></svg>
+  <div id="feixe"></div>
+  <div id="nave"><div id="boia">
+    <svg viewBox="0 0 640 250" aria-hidden="true"><defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f6ff"/><stop offset=".55" stop-color="#b9c3e6"/><stop offset="1" stop-color="#6c76a8"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8fbff"/><stop offset="1" stop-color="#63c7e8"/></linearGradient></defs><ellipse cx="320" cy="205" rx="150" ry="32" fill="#3a3f6e"/><ellipse cx="320" cy="210" rx="96" ry="18" fill="#8dffb4"/><path d="M196 92Q200 4 320 4T444 92Z" fill="url(#b)"/><path d="M232 70Q240 26 290 20" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".8"/><ellipse cx="320" cy="140" rx="318" ry="74" fill="#555f94"/><ellipse cx="320" cy="131" rx="318" ry="72" fill="url(#a)"/><path d="M28 110Q160 66 320 66T612 110Q480 84 320 84T28 110Z" fill="#fff" opacity=".7"/></svg>
+    <div id="vigias"></div><div id="luzes"><i style="left:5.0rem;top:15.75rem;background:#ff6b6b;animation-delay:0.0s"></i><i style="left:9.9rem;top:17.13rem;background:#ffd23f;animation-delay:0.4s"></i><i style="left:14.8rem;top:18.01rem;background:#7df0ab;animation-delay:0.8s"></i><i style="left:19.7rem;top:18.59rem;background:#63c7ff;animation-delay:0.0s"></i><i style="left:24.6rem;top:18.95rem;background:#ff6b6b;animation-delay:0.4s"></i><i style="left:29.5rem;top:19.13rem;background:#ffd23f;animation-delay:0.8s"></i><i style="left:34.5rem;top:19.13rem;background:#7df0ab;animation-delay:0.0s"></i><i style="left:39.4rem;top:18.95rem;background:#63c7ff;animation-delay:0.4s"></i><i style="left:44.3rem;top:18.59rem;background:#ff6b6b;animation-delay:0.8s"></i><i style="left:49.2rem;top:18.01rem;background:#ffd23f;animation-delay:0.0s"></i><i style="left:54.1rem;top:17.13rem;background:#7df0ab;animation-delay:0.4s"></i><i style="left:59.0rem;top:15.75rem;background:#63c7ff;animation-delay:0.8s"></i></div>
+  </div></div>
+  <div id="painel"></div>
+  <p id="legenda" role="status"></p>
+  <div id="info"></div>
+  <div id="canto"><p>Código<b id="cod2"></b></p><div id="qr2"></div><small>netocatto.github.io/entrar</small></div>
+  <div id="turma"></div>
+  <section id="entra"><h1>Nave Dorme</h1><p id="txt">Abrindo a sala…</p><div id="qr"></div><div id="cod"></div><small>Ou abra netocatto.github.io/entrar<br>e digite o código</small></section>
+  <div id="flash"></div>
+  <button id="liga" type="button" hidden>Aperte OK no controle para ligar o som</button>
+  <button id="menu" type="button">Voltar ao menu</button>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="../pizza/firebase-config.js"></script>
+<script src="../pizza/elenco.js"></script>
+<script src="../entrar/sessao.js?v=6"></script>
+<script src="regras.js?v=1"></script>
+<script src="comum.js?v=1"></script>
+<script src="rede.js?v=1"></script>
+<script src="../entrar/qrcode.js"></script>
+<script src="som.js?v=1"></script>
+<script src="tv.js?v=1"></script>
+</body>
+</html>

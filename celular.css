@@ -1,0 +1,32 @@
+@font-face{font-family:Outfit;src:url(../fonts/outfit.woff2) format("woff2");font-weight:100 900;font-display:block}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{background:#120d36}
+body{min-height:100vh;min-height:100dvh;font:400 17px/1.4 Outfit,system-ui,sans-serif;color:#fff;background:linear-gradient(#0c0928,#2a1d5c) fixed;-webkit-user-select:none;user-select:none}
+button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:4px solid #ffd23f;outline-offset:2px}
+main>div{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+h1{font-size:28px;line-height:33px;text-align:center;margin-bottom:10px;text-wrap:balance}p{text-align:center;color:#dcd7f6;text-wrap:balance}p+p{margin-top:8px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{width:100%;height:54px;border:2px solid #7d72d8;border-radius:18px;background:#1f1850;text-align:center;font-size:23px;font-weight:600;margin-bottom:14px;-webkit-user-select:text;user-select:text}
+.bon{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px;padding-bottom:110px}
+.bon button{height:78px;padding:0;overflow:hidden;border:3px solid #3d3484;border-radius:20px;background:#251d5e}.bon button[aria-pressed=true]{background:#4b3fe0;border-color:#ffd23f}
+.rosto{display:block;width:62px;height:62px;margin:0 auto;background:url(../pizza/img/rostos.webp?v=3) 0 0/1800% 100%}
+.erro{min-height:23px;margin-bottom:10px;font-weight:600;color:#ffb3b3}
+.eu{width:110px;margin:6px auto 12px}.eu .rosto,.eu .ic{display:block;width:110px;height:110px}
+.vai{display:block;width:100%;min-height:62px;border-radius:22px;background:#ffd23f;color:#231b58;font-size:22px;font-weight:700;margin-top:18px}.vai:disabled{opacity:.4}
+.leve{display:block;width:100%;min-height:52px;margin-top:10px;padding:8px;border-radius:18px;background:rgba(255,255,255,.13);font-weight:600}
+#pe{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(rgba(34,23,78,0),#22174e 30%)}#pe .vai{max-width:528px;margin:0 auto}
+#rede{min-height:0;color:#ffb3b3;font-weight:600}
+header{display:flex;align-items:center;gap:10px;margin:-6px 0 14px;font-weight:600}header .rosto{width:44px;height:44px;margin:0}header span+span{flex:1}header em{font-style:normal;font-size:15px;color:#ffd23f}
+/* carta secreta */
+.sec{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;min-height:290px;padding:22px;border-radius:26px;border:4px solid #8f86ff;background:#4b3fe0;text-align:center}.sec b{font-size:30px;line-height:36px}.sec .q{font-size:88px;line-height:96px;font-weight:700}.sec.ab{background:#1f1850;border-color:var(--cor)}.sec.ab b{color:var(--cor)}.sec .ic{width:92px;height:92px}
+/* votação: igual para todas as funções, para ninguém se entregar */
+.tp{height:12px;border-radius:9px;background:rgba(255,255,255,.15);overflow:hidden}.tp i{display:block;height:100%;width:100%;background:#ffd23f;border-radius:9px;transform-origin:0 0}.tn{font-weight:700;font-size:19px;margin:4px 0 10px;color:#ffd23f;font-variant-numeric:tabular-nums}
+.vt{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.vt button{padding:8px 2px 10px;border:4px solid #3d3484;border-radius:20px;background:#251d5e;font-weight:600;font-size:16px;line-height:20px;overflow:hidden}.vt .rosto{width:68px;height:68px}.vt span+span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.vt button[aria-pressed=true]{background:#4b3fe0;border-color:#ffd23f}
+.av{min-height:24px;margin-top:12px}
+.pl{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:12px}.pl span{display:flex;align-items:center;gap:2px;font-weight:700}.pl .rosto{width:34px;height:34px}.pl .z{opacity:.45}
+.tt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 4px}.tt button{min-height:50px;border-radius:16px;background:rgba(255,255,255,.13);font-weight:600}.tt button[aria-pressed=true]{background:#8f86ff;color:#120d36}
+h2{font-size:18px;margin:22px 0 4px}
+.ls div{display:flex;align-items:center;gap:10px;padding:6px 8px;margin-top:8px;border-radius:18px;background:rgba(255,255,255,.08);font-weight:600}.ls .rosto{width:44px;height:44px;margin:0}.ls span+span{flex:1}.ls button{min-height:44px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.14);font-weight:600}
+.ver{margin-top:14px;padding:12px;border-radius:18px;background:rgba(255,255,255,.08);text-align:center;font-weight:600}
